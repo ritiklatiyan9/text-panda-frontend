@@ -1,6 +1,8 @@
 // Fetch wrapper. Attaches the JWT (dashboard session) automatically and
 // normalizes errors into thrown Error(message).
-const BASE = "/api";
+const BASE =
+  import.meta.env.VITE_API_BASE ||
+  (import.meta.env.PROD ? "https://text-panda-backend.onrender.com/api" : "/api");
 
 let authToken = localStorage.getItem("token") || null;
 
