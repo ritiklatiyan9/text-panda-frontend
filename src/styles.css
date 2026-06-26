@@ -1,0 +1,429 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===========================================================================
+   Theme tokens — "Dark premium" (Linear / Vercel). Near-black neutral canvas,
+   crisp white hairlines, restrained violet accent. Dark is the hero; light is a
+   clean Vercel-style alternative. (oklch)
+   =========================================================================== */
+:root {
+  --radius: 0.7rem;
+
+  /* Light — clean, near-white, cool-neutral */
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.17 0.004 285);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.004 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.004 285);
+
+  --primary: oklch(0.54 0.21 280);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.965 0.003 285);
+  --secondary-foreground: oklch(0.27 0.01 285);
+
+  --muted: oklch(0.965 0.003 285);
+  --muted-foreground: oklch(0.52 0.01 285);
+
+  --accent: oklch(0.96 0.006 285);
+  --accent-foreground: oklch(0.27 0.02 285);
+
+  --destructive: oklch(0.58 0.23 27);
+  --destructive-foreground: oklch(0.99 0.01 27);
+
+  --success: oklch(0.6 0.16 155);
+  --warning: oklch(0.7 0.16 70);
+  --info: oklch(0.6 0.17 250);
+
+  --border: oklch(0.91 0.003 285);
+  --input: oklch(0.91 0.003 285);
+  --ring: oklch(0.54 0.21 280);
+
+  --chart-1: oklch(0.54 0.21 280);
+  --chart-2: oklch(0.6 0.17 250);
+  --chart-3: oklch(0.6 0.16 155);
+  --chart-4: oklch(0.7 0.16 70);
+  --chart-5: oklch(0.58 0.23 27);
+
+  --sidebar: oklch(0.985 0.002 285);
+  --sidebar-foreground: oklch(0.17 0.004 285);
+  --sidebar-primary: oklch(0.54 0.21 280);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.96 0.006 285);
+  --sidebar-accent-foreground: oklch(0.27 0.02 285);
+  --sidebar-border: oklch(0.91 0.003 285);
+  --sidebar-ring: oklch(0.54 0.21 280);
+}
+
+.dark {
+  /* Dark — near-black neutral with a faint cool cast */
+  --background: oklch(0.155 0.004 285);
+  --foreground: oklch(0.97 0.002 285);
+
+  --card: oklch(0.185 0.005 285);
+  --card-foreground: oklch(0.97 0.002 285);
+  --popover: oklch(0.195 0.005 285);
+  --popover-foreground: oklch(0.97 0.002 285);
+
+  --primary: oklch(0.66 0.17 282);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.225 0.005 285);
+  --secondary-foreground: oklch(0.97 0.002 285);
+
+  --muted: oklch(0.215 0.005 285);
+  --muted-foreground: oklch(0.66 0.012 286);
+
+  --accent: oklch(0.255 0.007 285);
+  --accent-foreground: oklch(0.98 0.002 285);
+
+  --destructive: oklch(0.64 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 25);
+
+  --success: oklch(0.72 0.16 158);
+  --warning: oklch(0.8 0.15 78);
+  --info: oklch(0.68 0.15 245);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 11%);
+  --ring: oklch(0.66 0.17 282);
+
+  --chart-1: oklch(0.66 0.17 282);
+  --chart-2: oklch(0.68 0.15 245);
+  --chart-3: oklch(0.72 0.16 158);
+  --chart-4: oklch(0.8 0.15 78);
+  --chart-5: oklch(0.64 0.2 25);
+
+  --sidebar: oklch(0.17 0.004 285);
+  --sidebar-foreground: oklch(0.97 0.002 285);
+  --sidebar-primary: oklch(0.66 0.17 282);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.245 0.007 285);
+  --sidebar-accent-foreground: oklch(0.98 0.002 285);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.66 0.17 282);
+}
+
+/* ===========================================================================
+   Tailwind theme mapping
+   =========================================================================== */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ===========================================================================
+   Base
+   =========================================================================== */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    letter-spacing: -0.011em;
+  }
+  /* Headings use the geometric display face */
+  h1, h2, h3, h4, h5, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  /* Tabular, mono numerals for data/code */
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--muted-foreground) 30%, transparent);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* Premium background treatments (Linear/Vercel) */
+.bg-grid {
+  background-image:
+    radial-gradient(50rem 26rem at 70% -15%, color-mix(in oklch, var(--primary) 16%, transparent), transparent 62%),
+    radial-gradient(36rem 22rem at 0% 0%, color-mix(in oklch, var(--info) 9%, transparent), transparent 58%);
+}
+/* Faint hairline grid */
+.bg-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+/* Diagonal diamond grid */
+.bg-diagonal {
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in oklch, var(--foreground) 5%, transparent) 0 1px, transparent 1px 58px),
+    repeating-linear-gradient(-45deg, color-mix(in oklch, var(--foreground) 5%, transparent) 0 1px, transparent 1px 58px);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 80%);
+}
+.bg-dots {
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+/* Hairline card with a faint top sheen — the "crafted" surface */
+.surface {
+  position: relative;
+  background:
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 4%, transparent), transparent 18%),
+    var(--card);
+  border: 1px solid var(--border);
+}
+.surface-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--foreground) 14%, transparent), transparent 30%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* Gradient hairline divider */
+.hr-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  border: 0;
+}
+
+/* Film grain overlay for depth (subtle) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hand-stitched dashed border (crafted look) */
+.stitch {
+  border: 1.5px dashed color-mix(in oklch, var(--foreground) 22%, transparent);
+  border-radius: var(--radius-lg);
+}
+.stitch-line {
+  border: 0;
+  border-top: 1.5px dashed color-mix(in oklch, var(--foreground) 20%, transparent);
+}
+
+/* Floating chip animations (varied so they don't move in lockstep) */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.floaty { animation: floaty 6s ease-in-out infinite; }
+.floaty-2 { animation: floaty 7.5s ease-in-out infinite; animation-delay: -2s; }
+.floaty-3 { animation: floaty 8.5s ease-in-out infinite; animation-delay: -4s; }
+
+/* Soft device drop shadow */
+.device-shadow { box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border); }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .floaty-2, .floaty-3 { animation: none !important; }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--success) 45%, transparent); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.live-dot {
+  animation: pulse-ring 2s infinite;
+}
+
+/* ===========================================================================
+   Marketing / landing animations
+   =========================================================================== */
+
+/* Scroll-reveal — toggled by the useInView hook (fade + slide + blur) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+  will-change: opacity, transform, filter;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Spotlight card — cursor-follow radial glow + gradient hairline border */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklch, var(--primary) 60%, transparent),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklch, var(--primary) 12%, transparent),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.spotlight:hover::before,
+.spotlight:hover::after { opacity: 1; }
+.spotlight > * { position: relative; z-index: 2; }
+
+/* Floating background orbs */
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.08); }
+  66% { transform: translate(-20px, 24px) scale(0.96); }
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: float-orb 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Animated gradient text */
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.text-gradient {
+  background: linear-gradient(110deg, var(--chart-1), #a855f7, var(--chart-2), var(--chart-1));
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s ease infinite;
+}
+
+/* Logo marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Gentle floating for hero preview card */
+@keyframes float-card {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-0.4deg); }
+}
+.float-card { animation: float-card 7s ease-in-out infinite; }
+
+/* Conic glow ring */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 16s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .orb, .text-gradient, .marquee-track, .float-card, .spin-slow, .live-dot {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
